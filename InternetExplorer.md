@@ -15,4 +15,57 @@ Internet Explorer 9 does not support SVG filters. As a result some SVGs may look
 
 ### Responsive SVGs in Internet Explorer
 
-ToDO
+To make SVGs responsive on our website with Internet Explorer 11 there is a trick introduced by Nicholas Gallagher, which uses an extra canvas element to make a SVG keeps the aspect ratio. The important part is that the canvas must have the same aspect ratio as the SVG.
+
+With this trick applied, the structure of the inline SVGs may look like this:
+
+```
+<div style="position:relative;width:100%;">
+  <canvas width="256" height="256"></canvas>
+  <svg viewBox="0 0 256 256" preserveAspectRatio="xMaxYMax meet">
+    ...
+  </svg>
+</div>
+```
+
+```
+canvas {
+    display: block;
+    width: 100%;
+    visibility: hidden;
+}
+
+svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+```
+
+With SVG-Inject the structure can be created automatically. The following script (using jQuery) uses SVGInject's `afterInject` hook to add a canvas next to the SVG in Internet Explorer. This has to go into the <head> section of the document.
+
+```html
+<script src="svg-inject.js"></script>
+<script>
+  SVGInject.setOptions({afterInject: function(img, svg) {
+    if (/Trident|MSIE/.test(window.navigator.userAgent)) { // if Internet Explorer
+      var $svg = $(svg);
+      // Get width and height from viewBox attribute if available
+      var viewBoxVals = ($svg.attr('viewBox') || '').split(/[\s,]+/);
+      var width = parseInt(viewBoxVals[2]);
+      var height = parseInt(viewBoxVals[3]);
+      if (width > 0 && height > 0) {
+        // Set position of parent div to relative
+        $svg.parent().css({position: 'relative'});
+        // Add canvas using width and height from viewBox
+        $svg.before('<canvas height="' + height + '" width="' + width + '"' +
+         'style="display: block; width: 100%; visibility: hidden;"></canvas>');
+        // Set SVG attributes to make it fill space reserved by canvas.
+        $svg.css({position: 'absolute', top: 0, left: 0});
+      }
+    }
+  }})
+</script>
+```
+
