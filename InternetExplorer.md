@@ -43,7 +43,7 @@ svg {
 }
 ```
 
-With SVG-Inject the structure can be created automatically. The following script (using jQuery) uses SVGInject's `afterInject` hook to add a canvas next to the SVG in Internet Explorer. This has to go into the <head> section of the document.
+With SVG-Inject the structure can be created automatically. The following script (using jQuery) uses SVGInject's `afterInject` hook to add a canvas next to the SVG in Internet Explorer. This has to go into the `<head>` section of the document.
 
 ```html
 <script src="svg-inject.js"></script>
