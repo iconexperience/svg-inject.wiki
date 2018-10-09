@@ -48,24 +48,25 @@ With SVG-Inject the structure can be created automatically. The following script
 ```html
 <script src="svg-inject.js"></script>
 <script>
-  SVGInject.setOptions({afterInject: function(img, svg) {
-    if (/Trident|MSIE/.test(window.navigator.userAgent)) { // if Internet Explorer
-      var $svg = $(svg);
-      // Get width and height from viewBox attribute if available
-      var viewBoxVals = ($svg.attr('viewBox') || '').split(/[\s,]+/);
-      var width = parseInt(viewBoxVals[2]);
-      var height = parseInt(viewBoxVals[3]);
-      if (width > 0 && height > 0) {
-        // Set position of parent div to relative
-        $svg.parent().css({position: 'relative'});
-        // Add canvas using width and height from viewBox
-        $svg.before('<canvas height="' + height + '" width="' + width + '"' +
-         'style="display: block; width: 100%; visibility: hidden;"></canvas>');
-        // Set SVG attributes to make it fill space reserved by canvas.
-        $svg.css({position: 'absolute', top: 0, left: 0});
-      }
+SVGInject.setOptions({afterInject: function(img, svg) {
+  if (/Trident|MSIE/.test(window.navigator.userAgent)) { // if Internet Explorer
+    var $svg = $(svg);
+    var viewBoxVals = ($svg.attr('viewBox') || '').split(/[\s,]+/);
+    var width = parseInt(viewBoxVals[2]);
+    var height = parseInt(viewBoxVals[3]);
+    if (width > 0 && height > 0) {
+      // Use Euclidean algorithm to find the greatest common divisor of width and height in
+      // order to make the canvas as small as possible while keeping the width/height ratio.
+      var whGcd = function gcd(a,b){ return b ? gcd(b, a%b) : a; }(width, height);
+      // Add canvas using aspect ratio from viewBox
+      $svg.before('<canvas height="' + height / whGcd + '" width="' + width / whGcd + '"' +
+       'style="display: block; width: 100%; height: auto; visibility: hidden;"></canvas>');
+      // Adjust style of SVG and its parent to make SVG fill the space reserved by canvas
+      $svg.css({position: 'absolute', top: 0, left: 0});
+      $svg.parent().css({position: 'relative'});
     }
-  }})
+  }
+}});
 </script>
 ```
 
