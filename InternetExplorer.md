@@ -71,3 +71,27 @@ SVGInject.setOptions({afterInject: function(img, svg) {
 </script>
 ```
 
+Note that this also adds `overflow: hidden` to the SVG to work around a layout bug in Internet Explorer 11. Here is an example to reproduce the bug. Internet Explorer displays scrollbars when displaying the test case.
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Internet Explorer SVG Layout Issue</title>
+</head>
+<body>
+  <div style="position: relative; width: 200px; height: 200px; overflow: auto;">
+    <canvas width="1" height="1" style="display: block; width: 100%;"> </canvas>
+    <svg style="position: absolute; top: 0; left: 0; width: 100%; height: auto;" viewBox="0 0 100 100">
+      <defs>
+        <filter id="f1" color-interpolation-filters="sRGB">
+          <feGaussianBlur stdDeviation="32" />
+        </filter>
+      </defs>
+      <rect x="0" y="0" width="100" height="100" fill="red" filter="url(#f1)"/>
+    </svg>
+  </div>
+</body>
+</html>
+```
+
