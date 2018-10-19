@@ -15,7 +15,7 @@ Internet Explorer 9 does not support SVG filters. As a result some SVGs may look
 
 ### Responsive SVGs in Internet Explorer
 
-To make SVGs responsive on our website with Internet Explorer 11 there is a trick introduced by Nicholas Gallagher, which uses an extra canvas element to make a SVG keeps the aspect ratio. The important part is that the canvas must have the same aspect ratio as the SVG.
+To make SVGs responsive on our website with Internet Explorer 11 there is a trick introduced by Nicholas Gallagher, which uses an extra canvas element to make a SVG keeps the aspect ratio. The important part is that **the canvas must have the same aspect ratio as the SVG**.
 
 With this trick applied, the structure of the inline SVGs may look like this:
 
@@ -62,7 +62,8 @@ SVGInject.setOptions({afterInject: function(img, svg) {
       $svg.before('<canvas height="' + height / whGcd + '" width="' + width / whGcd + '"' +
        'style="display: block; width: 100%; height: auto; visibility: hidden;"></canvas>');
       // Adjust style of SVG and its parent to make SVG fill the space reserved by canvas
-      $svg.css({position: 'absolute', top: 0, left: 0});
+      // Also set overflow: hidden to work around a layout bug in IE 11.
+      $svg.css({position: 'absolute', top: 0, left: 0, overflow: 'hidden'});
       $svg.parent().css({position: 'relative'});
     }
   }
