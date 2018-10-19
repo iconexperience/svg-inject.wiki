@@ -56,7 +56,7 @@ SVGInject.setOptions({afterInject: function(img, svg) {
     var height = parseInt(viewBoxVals[3]);
     if (width > 0 && height > 0) {
       // Use Euclidean algorithm to find the greatest common divisor of width and height in
-      // order to make the canvas as small as possible while keeping the width/height ratio.
+      // order to create the smallest canvas possible with the SVG's width/height ratio.
       var whGcd = function gcd(a,b){ return b ? gcd(b, a%b) : a; }(width, height);
       // Add canvas using aspect ratio from viewBox
       $svg.before('<canvas height="' + height / whGcd + '" width="' + width / whGcd + '"' +
