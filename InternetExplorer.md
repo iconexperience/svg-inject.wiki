@@ -9,11 +9,11 @@ SVG Inject works for Internet Explorer versions 9-10
 Internet Explorer 8 and older versions do not support SVG, therefore SVG injection does not work.
 
 
-### Limited SVG-Support on Internet Explorer 9
+### Internet Explorer 9
 
-Internet Explorer 9 does not support SVG filters. As a result some SVGs may look different on Internet Explorer than on other browsers.
+Internet Explorer 9 does not support SVG filters. As a result some SVGs may look different on Internet Explorer 9 than on other browsers.
 
-### Responsive SVGs in Internet Explorer
+### Responsive SVGs in Internet Explorer 11
 
 To make SVGs responsive on our website with Internet Explorer 11 there is a trick introduced by Nicholas Gallagher, which uses an extra canvas element to make a SVG keeps the aspect ratio. The important part is that **the canvas must have the same aspect ratio as the SVG**.
 
