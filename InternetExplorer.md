@@ -19,7 +19,7 @@ To make SVGs responsive on our website with Internet Explorer 11 there is a tric
 
 With this trick applied, the structure of the inline SVGs may look like this:
 
-```css
+```style
 <div style="position:relative;width:100%;">
   <canvas width="256" height="256"></canvas>
   <svg viewBox="0 0 256 256" preserveAspectRatio="xMaxYMax meet">
