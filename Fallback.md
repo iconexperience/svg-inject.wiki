@@ -52,21 +52,15 @@ This will display an image on every browser, but it has the disadvantage that on
 <head>
   <script src="svg-inject.min.js"></script>
   <script>
-    // Wrapper for SVGInject that does a little preprocessing
-    SVGInject2 = function(img, options) {
-      if (typeof SVGRect != 'undefined') { // check if SVG is supported
-        // replace src with srcset if srcset is provided
-        var srcset = img.srcset;
-        if (srcset) {          
-          img.src = srcset;
-        }
-        SVGInject(img, options);
+    SVGInject.setOptions({
+      beforeLoad: function(img) {
+        return img.getAttribute('srcset');
       }
-    }
+    });
   </script>
 </head>
 <body>
-  <img src="image.png" srcset="image.svg" width="128" height="128" onload="SVGInject2(this)" />
+  <img src="image.png" srcset="image.svg" width="128" height="128" onload="SVGInject(this)" />
 </body>
 </html>
 ```
