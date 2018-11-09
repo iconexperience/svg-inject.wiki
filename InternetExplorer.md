@@ -43,31 +43,44 @@ svg {
 }
 ```
 
-With SVG-Inject the structure can be created automatically. The following script (using jQuery) uses SVGInject's `afterInject` hook to add a canvas next to the SVG in Internet Explorer. This has to go into the `<head>` section of the document.
+With SVG-Inject the structure can be created automatically. The following script uses SVGInject's `afterInject` hook to add a canvas next to the SVG in Internet Explorer. This has to go into the `<head>` section of the document.
 
 ```html
 <script src="svg-inject.js"></script>
 <script>
-SVGInject.setOptions({afterInject: function(img, svg) {
-  if (/Trident|MSIE/.test(window.navigator.userAgent)) { // if Internet Explorer
-    var $svg = $(svg);
-    var viewBoxVals = ($svg.attr('viewBox') || '').split(/[\s,]+/);
-    var width = parseInt(viewBoxVals[2]);
-    var height = parseInt(viewBoxVals[3]);
-    if (width > 0 && height > 0) {
-      // Use Euclidean algorithm to find the greatest common divisor of width and height in
-      // order to create the smallest canvas possible with the SVG's width/height ratio.
-      var whGcd = function gcd(a,b){ return b ? gcd(b, a%b) : a; }(width, height);
-      // Add canvas using aspect ratio from viewBox
-      $svg.before('<canvas height="' + height / whGcd + '" width="' + width / whGcd + '"' +
-       'style="display: block; width: 100%; height: auto; visibility: hidden;"></canvas>');
-      // Adjust style of SVG and its parent to make SVG fill the space reserved by canvas
-      // Also set overflow: hidden to work around a layout bug in IE 11.
-      $svg.css({position: 'absolute', top: 0, left: 0, overflow: 'hidden'});
-      $svg.parent().css({position: 'relative'});
+SVGInject.setOptions({
+  beforeInject: function (img, svg) {
+    if (/Trident|MSIE/.test(window.navigator.userAgent)) {
+      // responsive SVGs (width: 100%; height: auto;) are not correctly positioned in Internet Explorer.
+      // Solve this issue by wrapping the SVG in a div. The SVG is prepended by a canvas element to the SVG.
+      var viewBoxVals = (svg.getAttribute('viewBox') || '').split(/[\s,]+/);
+      var width = parseInt(viewBoxVals[2]);
+      var height = parseInt(viewBoxVals[3]);
+      if (width > 0 && height > 0) {
+        // Use Euclidean algorithm to find the greatest common divisor of width and height in
+        // order to create the smallest canvas possible with the SVG's width/height ratio.
+        var whGcd = function gcd(a, b) { return b ? gcd(b, a % b) : a; }(width, height);
+
+        // Add canvas using aspect ratio from viewBox
+        var canvas = document.createElement('canvas');
+        canvas.height = height / whGcd;
+        canvas.width = width / whGcd;
+        canvas.setAttribute('style', 'display:block; width:100%; height:auto; visibility:hidden;');
+
+        // Adjust style of SVG and its parent to make SVG fill the space reserved by canvas
+        // Also set overflow: hidden to work around another layout bug in IE 11.
+        var svgStyle = svg.style;
+        svgStyle.position = 'absolute';
+        svgStyle.top = 0;
+        svgStyle.overflow = 'hidden';
+
+        var parentNode = img.parentNode;
+        parentNode.style.position = 'relative';
+        parentNode.insertBefore(canvas, img);
+      }
     }
   }
-}});
+});
 </script>
 ```
 
