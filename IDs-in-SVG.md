@@ -4,9 +4,55 @@ THis is a problem for the following reasons:
 - It is a violation of the HTML specification, which states that an ID "must be unique amongst all the IDs in the element’s home subtree" ( https://www.w3.org/TR/html51/dom.html#the-id-attribute )
 - Rendering problems can occur (ToDo: explain)
 
+### References in Properties
 
-A `use`element can link to any SVG element like this:
+|property name|referenceable elements|comment|
+|---|---|---|
+| `clip-path`      | `clipPath` elements      | |
+| `color-profile`  | `color-profile`elements  | |
+| `cursor`         | resources (unclear)      | removed in SVG 2 |
+| `fill`           | paint servers            | |
+| `filter`         | `filter` elements        | |
+| `marker`         | `marker` elements        | |
+| `marker-end`     | `marker` elements        | |
+| `marker-mid`     | `marker` elements        | |
+| `marker-start`   | `marker` elements        | |
+| `mask`           | `mask` elements          | |
+| `mask-image`     | `mask` elements          | added in SVG 2 (CSS Masking Module Level 1) |
+| `shape-inside`   | path and shape elements  | added in SVG 2 |
+| `shape-subtract` | path and shape elements  | added in SVG 2 |
+| `stroke`         | paint servers            | |
+
+
+
+
+
+### `href` and `xlink:href`
+
+
+
+A `use`element can reference an SVG-namespaced element or an HTML-namespaced element like this:
 ```
 <use xlink:href="#rect1"/>
 ```
 
+`cursor`   Note: Removed in SVG 2
+
+`clipPath`  
+
+
+
+### Algorithm
+
+```
+find all elements that have an "id" attribute (idElements)
+iterate over all idElements
+  add id to a set (idSet)
+
+if any IDs were found
+  iterate over all elements
+    if element has a `href` or `xlink:href` attribute
+      if referenced id is in idSet
+        add suffix to referenced id
+   
+```
