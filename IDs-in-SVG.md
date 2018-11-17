@@ -29,26 +29,27 @@ This is a problem for the following reasons:
 
 ### `href` and `xlink:href`
 
-| element type     | target element types     | comment |
-|------------------|--------------------------|---|
-| `altGlyph`            | `altGlyphDef` or `glyph` | removed in SVG 2 |
-| `animate` | | |
-| `animateColor` | | |
-| `animateMotion` | | |
-| `animateTansform` | | |
-| `color-profile`       | ICC profile resource | |
-| `cursor`              | cursor resource | removed in SVG 2 |
-| `feImage`             | local or non-local resource | |
-| `filter`              | `filter` | |
-| `image`               | local or non-local resource | |
+| element type          | target element types                  | comment          |
+|-----------------------|---------------------------------------|------------------|
+| `a`                   | | |
+| `altGlyph`            | `altGlyphDef` or `glyph`              | removed in SVG 2 |
+| `animate`             | | |
+| `animateColor`        | | |
+| `animateMotion`       | | |
+| `animateTansform`     | | |
+| `color-profile`       | ICC profile resource                  | |
+| `cursor`              | cursor resource                       | removed in SVG 2 |
+| `feImage`             | local or non-local resource           | |
+| `filter`              | `filter`                              | |
+| `image`               | local or non-local resource           | |
 | `linearGradient`      | `linearGradient` or `radialGradient`  | |
-| `pattern`             | `pattern` | |
+| `pattern`             | `pattern`                             | |
 | `radialGradient`      | `linearGradient` or `radialGradient`  | |
-| `script`              | external resource | |
-| `textPath`            | paths and shapes | |
-| `tref`                | any SVG element | |
-| `set`                 | ? | |
-| `use`                 | SVG- or HTML-namespaced elements | |
+| `script`              | external resource                     | |
+| `textPath`            | paths and basic shapes                | basic shapes added in SVG 2 |
+| `tref`                | any SVG element                       | removed in SVG 2 |
+| `set`                 | ?                                     | |
+| `use`                 | SVG- or HTML-namespaced elements      | |
 
 
 A `use`element can reference an SVG-namespaced element or an HTML-namespaced element like this:
