@@ -6,11 +6,11 @@ THis is a problem for the following reasons:
 
 ### References in Properties
 
-|property name|referenceable elements|comment|
-|---|---|---|
+| property name    | referenceable elements   | comment |
+|------------------|--------------------------|---|
 | `clip-path`      | `clipPath` elements      | |
 | `color-profile`  | `color-profile`elements  | |
-| `cursor`         | resources (unclear)      | removed in SVG 2 |
+| `cursor`         | unspecified "resources"  | removed in SVG 2 |
 | `fill`           | paint servers            | |
 | `filter`         | `filter` elements        | |
 | `marker`         | `marker` elements        | |
@@ -29,6 +29,13 @@ THis is a problem for the following reasons:
 
 ### `href` and `xlink:href`
 
+| element type     | target element types     | comment |
+|------------------|--------------------------|---|
+| `linearGradient`      | `linearGradient`, `radialGradient`  | |
+| `pattern`             | `pattern` | |
+| `radialGradient`      | `linearGradient`, `radialGradient`  | |
+| `textPath`            | paths and shapes | added in SVG 2 |
+| `use`                 | SVG- or HTML-namespaced elements | |
 
 
 A `use`element can reference an SVG-namespaced element or an HTML-namespaced element like this:
