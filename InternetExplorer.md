@@ -6,12 +6,12 @@ SVG Inject works for Internet Explorer versions 9-10
 
 ### Internet Explorer 8 and older
 
-Internet Explorer 8 and older versions do not support SVG, therefore SVG injection does not work.
+Internet Explorer 8 and older versions do not support SVG, therefore SVG injection does not work. SVGInject is minified with IE8 compatibility, so linking to the SVGInject library will not cause an error on IE7/IE8. Refer to the fallback chapter for information on how to display a fallback PNG image  on browsers that do not support SVG.
 
 
 ### Internet Explorer 9
 
-Internet Explorer 9 does not support SVG filters. As a result some SVGs may look different on Internet Explorer 9 than on other browsers.
+Internet Explorer 9 supports SVG, but some features, notably filters, are not. As a result some SVGs may look different on Internet Explorer 9 than on other browsers.
 
 ### Responsive SVGs in Internet Explorer 11
 
