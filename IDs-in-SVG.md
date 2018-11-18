@@ -7,10 +7,10 @@ This is a problem for the following reasons:
 ### References in Properties
 
 | property name    | referenceable elements   | comment |
-|------------------|--------------------------|---|
+|------------------|--------------------------|---------|
 | `clip-path`      | `clipPath` elements      | |
-| `color-profile`  | `color-profile`elements  | removed in SVG 2 |
-| `cursor`         | unspecified "resources"  | removed in SVG 2 |
+| `color-profile`  | `color-profile` elements | removed in SVG 2 |
+| `cursor`         | `cursor` elements        | removed in SVG 2 |
 | `fill`           | paint servers            | |
 | `filter`         | `filter` elements        | since SVG 2 a list of urls can be specified |
 | `marker`         | `marker` elements        | |
@@ -19,8 +19,8 @@ This is a problem for the following reasons:
 | `marker-start`   | `marker` elements        | |
 | `mask`           | `mask` elements          | |
 | `mask-image`     | `mask` elements          | added in SVG 2 (CSS Masking Module Level 1) |
-| `shape-inside`   | path and shape elements  | added in SVG 2 |
-| `shape-subtract` | path and shape elements  | added in SVG 2 |
+| `shape-inside`   | [shape elements](https://www.w3.org/TR/2018/CR-SVG2-20180807/shapes.html#TermShapeElement)  | added in SVG 2 |
+| `shape-subtract` | [shape elements](https://www.w3.org/TR/2018/CR-SVG2-20180807/shapes.html#TermShapeElement)  | added in SVG 2 |
 | `stroke`         | paint servers            | |
 
 
