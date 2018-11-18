@@ -49,7 +49,7 @@ This is a problem for the following reasons:
 | `script`              | external resource                          | | no |
 | `textPath`            | paths and basic shapes                     | basic shapes added in SVG 2 | yes |
 | `tref`                | any SVG element                            | removed in SVG 2 | yes |
-| `set`                 | ?                                          | href seems to be removed in SVG 2 | ? |
+| `set`                 | Any valid href value                       | href seems to be removed in SVG 2 | ? |
 | `use`                 | SVG- or HTML-namespaced elements           | | yes |
 
 Note: The `color-profile` element had a `src` property, that could link to a color profile (https://www.w3.org/TR/SVG11/color.html#ColorProfileElement) . The property was probably never used this way and was removed in SVG 2, therefore we will ignore it.
