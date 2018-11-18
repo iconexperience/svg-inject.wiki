@@ -62,9 +62,10 @@ A `use`element can reference an SVG-namespaced element or an HTML-namespaced ele
 
 
 
-### Algorithm
-
+### Replacing IDs in SVG documents
 ```
+Note: Unfinished!
+
 find all elements that have an "id" attribute (idElements)
 iterate over all idElements
   add id to a set (idSet)
@@ -75,6 +76,7 @@ if any IDs were found
       if referenced id is in idSet
         add suffix to referenced id
    
+
 ```
 
 
