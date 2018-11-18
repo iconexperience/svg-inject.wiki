@@ -9,10 +9,10 @@ This is a problem for the following reasons:
 | property name    | referenceable elements   | comment |
 |------------------|--------------------------|---|
 | `clip-path`      | `clipPath` elements      | |
-| `color-profile`  | `color-profile`elements  | |
+| `color-profile`  | `color-profile`elements  | removed in SVG 2 |
 | `cursor`         | unspecified "resources"  | removed in SVG 2 |
 | `fill`           | paint servers            | |
-| `filter`         | `filter` elements        | |
+| `filter`         | `filter` elements        | since SVG 2 a list of urls can be specified |
 | `marker`         | `marker` elements        | |
 | `marker-end`     | `marker` elements        | |
 | `marker-mid`     | `marker` elements        | |
@@ -29,27 +29,30 @@ This is a problem for the following reasons:
 
 ### `href` and `xlink:href`
 
-| element type          | target element types                  | comment          |
-|-----------------------|---------------------------------------|------------------|
-| `a`                   | | |
-| `altGlyph`            | `altGlyphDef` or `glyph`              | removed in SVG 2 |
-| `animate`             | | |
-| `animateColor`        | | |
-| `animateMotion`       | | |
-| `animateTansform`     | | |
-| `color-profile`       | ICC profile resource                  | |
-| `cursor`              | cursor resource                       | removed in SVG 2 |
-| `feImage`             | local or non-local resource           | |
-| `filter`              | `filter`                              | |
-| `image`               | local or non-local resource           | |
-| `linearGradient`      | `linearGradient` or `radialGradient`  | |
-| `pattern`             | `pattern`                             | |
-| `radialGradient`      | `linearGradient` or `radialGradient`  | |
-| `script`              | external resource                     | |
-| `textPath`            | paths and basic shapes                | basic shapes added in SVG 2 |
-| `tref`                | any SVG element                       | removed in SVG 2 |
-| `set`                 | ?                                     | |
-| `use`                 | SVG- or HTML-namespaced elements      | |
+| element type          | target element types                  | comment          | relevant |
+|-----------------------|---------------------------------------|------------------|----------|
+| `a`                   | local or non-local resource                | | yes |
+| `altGlyph`            | `altGlyphDef` or `glyph`                   | removed in SVG 2 | yes |
+| `animate`             | animation target element                   | | yes |
+| `animateColor`        | animation target element                   | deprecated in SVG 1.1, removed in SVG 2 | yes |
+| `animateMotion`       | path or shape element                      | | yes |
+| `animateTansform`     | animation target element                   | href seems to be removed in SVG 2 | yes |
+| `color-profile`       | ICC profile resource                       | removed in SVG 2 | yes |
+| `cursor`              | cursor resource                            | removed in SVG 2 | yes |
+| `discard`             | animation target element                   | | yes |
+| `feImage`             | image resource or an element               | | yes |
+| `filter`              | `filter`                                   | | yes |
+| `image`               | document that can be processed as an image | | ? |
+| `linearGradient`      | `linearGradient` or `radialGradient`       | | yes |
+| `pattern`             | `pattern`                                  | | yes |
+| `radialGradient`      | `linearGradient` or `radialGradient`       | | yes |
+| `script`              | external resource                          | | no |
+| `textPath`            | paths and basic shapes                     | basic shapes added in SVG 2 | yes |
+| `tref`                | any SVG element                            | removed in SVG 2 | yes |
+| `set`                 | ?                                          | href seems to be removed in SVG 2 | ? |
+| `use`                 | SVG- or HTML-namespaced elements           | | yes |
+
+Note: The `color-profile` element had a `src` property, that could link to a color profile (https://www.w3.org/TR/SVG11/color.html#ColorProfileElement) . The property was probably never used this way and was removed in SVG 2, therefore we will ignore it.
 
 
 A `use`element can reference an SVG-namespaced element or an HTML-namespaced element like this:
