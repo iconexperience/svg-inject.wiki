@@ -76,3 +76,14 @@ if any IDs were found
         add suffix to referenced id
    
 ```
+
+
+
+### Replacing all IDs in XML String
+
+Ids in an SVG XML string can occur in the following formats:
+```
+id="myId"
+href="#myId" and  xlink:href="#myId")
+url(#myId)
+```
