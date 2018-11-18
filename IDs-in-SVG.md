@@ -83,7 +83,12 @@ if any IDs were found
 
 Ids in an SVG XML string can occur in the following formats:
 ```
-id="myId"
-href="#myId" and  xlink:href="#myId")
-url(#myId)
+id="anyId"
+href="#anyId" and  xlink:href="#anyId")
+url(#anyId)
 ```
+Pro:
+- Simple implementation using regular expression 
+
+Con:
+ - Lack of fine grained control, for example when excluding Ids
