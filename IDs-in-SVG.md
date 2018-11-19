@@ -66,16 +66,22 @@ A `use`element can reference an SVG-namespaced element or an HTML-namespaced ele
 ```
 Note: Unfinished!
 
-find all elements that have an "id" attribute (idElements)
-iterate over all idElements
-  add id to a set (idSet)
+collect all elements with an "id" attribute (idElements)
+IF idElements is not empty THEN
+  FOR EACH element IN idElements
+    add id to a set (idSet)
+  ENDFOR
 
-if any IDs were found
-  iterate over all elements
-    if element has a `href` or `xlink:href` attribute
-      if referenced id is in idSet
-        add suffix to referenced id
-   
+  IF any IDs were found THEN
+    FOR EACH element IN all elements
+      IF element has a `href` or `xlink:href` attribute THEN
+        IF referenced id is in idSet THEN
+          add suffix to referenced id
+        ENDIF
+      ENDIF
+    ENDFOR
+
+ENDIF
 
 ```
 
