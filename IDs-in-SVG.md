@@ -23,8 +23,26 @@ This is a problem for the following reasons:
 | `shape-subtract` | [shape elements](https://www.w3.org/TR/2018/CR-SVG2-20180807/shapes.html#TermShapeElement)  | added in SVG 2 |
 | `stroke`         | paint servers            | |
 
-
-
+```
+var IRI_TAG_PROPERTIES_MAP = {
+  circle: ['shape-inside', 'shape-subtract'],
+  clipPath: ['clip-path'],
+  'color-profile': ['color-profile'],
+  cursor: ['cursor'],
+  ellipse: ['shape-inside', 'shape-subtract'],
+  filter: ['filter'],
+  line: ['shape-inside', 'shape-subtract'],
+  linearGradient: ['fill', 'stroke'],
+  marker: ['marker', 'marker-end', 'marker-mid', 'marker-start'],
+  mask: ['mask'],
+  pattern: ['fill', 'stroke'],
+  path: ['shape-inside', 'shape-subtract'],
+  polygon: ['shape-inside', 'shape-subtract'],
+  polyline: ['shape-inside', 'shape-subtract'],
+  radialGradient: ['fill', 'stroke'],
+  rect: ['shape-inside', 'shape-subtract']
+};
+```
 
 
 ### `href` and `xlink:href`
