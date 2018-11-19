@@ -70,17 +70,27 @@ collect all elements with an "id" attribute (idElements)
 IF idElements is not empty THEN
   FOR EACH element IN idElements
     add id to a set (idSet)
+    IF type of element is property referenceable THEN
+      add referenceable properties to a set (referencingPropertiesSet)
+    ENDIF
   ENDFOR
 
-  IF any IDs were found THEN
-    FOR EACH element IN all elements
-      IF element has a `href` or `xlink:href` attribute THEN
-        IF referenced id is in idSet THEN
-          add suffix to referenced id
-        ENDIF
+  FOR EACH element IN all elements
+    IF element has a `href` or `xlink:href` attribute THEN
+      IF referenced id is in idSet THEN
+        add suffix to referenced id
       ENDIF
-    ENDFOR
-
+    ENDIF
+    
+    IF element has attributes THEN
+      FOR EACH property IN referencingPropertiesSet
+        IF element's attribute value for property is url with id THEN
+          add suffix to id in url
+        ENDIF
+      ENDFOR
+    ENDIF
+  ENDFOR
+ 
 ENDIF
 
 ```
