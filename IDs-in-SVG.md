@@ -11,7 +11,7 @@ This is a problem for the following reasons:
 | `clip-path`      | `clipPath` elements      | |
 | `color-profile`  | `color-profile` elements | removed in SVG 2 |
 | `cursor`         | `cursor` elements        | removed in SVG 2 |
-| `fill`           | paint servers            | |
+| `fill`           | [paint servers](https://www.w3.org/TR/SVG2/pservers.html) | |
 | `filter`         | `filter` elements        | since SVG 2 a list of urls can be specified |
 | `marker`         | `marker` elements        | |
 | `marker-end`     | `marker` elements        | |
@@ -21,7 +21,7 @@ This is a problem for the following reasons:
 | `mask-image`     | `mask` elements          | added in SVG 2 (CSS Masking Module Level 1) |
 | `shape-inside`   | [shape elements](https://www.w3.org/TR/2018/CR-SVG2-20180807/shapes.html#TermShapeElement)  | added in SVG 2 |
 | `shape-subtract` | [shape elements](https://www.w3.org/TR/2018/CR-SVG2-20180807/shapes.html#TermShapeElement)  | added in SVG 2 |
-| `stroke`         | paint servers            | |
+| `stroke`         | [paint servers](https://www.w3.org/TR/SVG2/pservers.html) | |
 
 ```
 var IRI_TAG_PROPERTIES_MAP = {
