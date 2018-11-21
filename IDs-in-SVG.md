@@ -98,7 +98,7 @@ var IRI_TAG_PROPERTIES_MAP = {
 | `script`              | external resource                          | | no |
 | `textPath`            | paths and basic shapes                     | basic shapes added in SVG 2 | yes |
 | `tref`                | any SVG element                            | removed in SVG 2 | yes |
-| `set`                 | Any valid href value                       | href seems to be removed in SVG 2 | ? |
+| `set`                 | Any valid href value                       | href seems to be removed in SVG 2 | yes |
 | `use`                 | SVG- or HTML-namespaced elements           | | yes |
 
 ```
