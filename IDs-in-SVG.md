@@ -46,27 +46,29 @@ var IRI_TAG_PROPERTIES_MAP = {
 ```
 
 ```
-// optimized for minification.
+// optimized for minification
+// - null value it indicates there is only one property, and its name is identical to the element type
+// - using a temporary variable works around multiple instances of the same property array in the code
 var NULL = null;
-var tmo;
+var tmpVal;
 var IRI_TAG_PROPERTIES_MAP = {
   clipPath: ['clip-path'],
   filter: NULL,
   marker: ['marker', 'marker-end', 'marker-mid', 'marker-start'],
   mask: ['mask', 'mask-image'],
   // paint servers
-  linearGradient: tmp = ['fill', 'stroke'],
-  pattern: tmp,
-  radialGradient: tmp,
+  linearGradient: tmpVal = ['fill', 'stroke'],
+  pattern: tmpVal,
+  radialGradient: tmpVal,
   // shape elements
-  circle: tmp = ['shape-inside', 'shape-subtract'],
-  ellipse: tmp,
-  line: tmp,
-  path: tmp,
-  polygon: tmp,
-  polyline: tmp,
-  rect: tmp, 
-  // in SVG 2 deprecated/removed elements/properties
+  circle: tmpVal = ['shape-inside', 'shape-subtract'],
+  ellipse: tmpVal,
+  line: tmpVal,
+  path: tmpVal,
+  polygon: tmpVal,
+  polyline: tmpVal,
+  rect: tmpVal, 
+  // in SVG 2 removed elements and properties
   'color-profile': NULL,
   cursor: NULL   
 };
@@ -98,6 +100,13 @@ var IRI_TAG_PROPERTIES_MAP = {
 | `tref`                | any SVG element                            | removed in SVG 2 | yes |
 | `set`                 | Any valid href value                       | href seems to be removed in SVG 2 | ? |
 | `use`                 | SVG- or HTML-namespaced elements           | | yes |
+
+```
+var HREF_REFERENCING_TYPES = ["a", "animate", "animateMotion", "animateTansform", "discard", "feImage", "filter", "image", "linearGradient", "pattern", "radialGradient", "script", "textPath", "set", "use", 
+  // element types removed in SVG 2
+  "altGlyph", "animateColor", "color-profile", "cursor", "tref"];
+```
+
 
 Note: The `color-profile` element had a `src` property, that could link to a color profile (https://www.w3.org/TR/SVG11/color.html#ColorProfileElement) . The property was probably never used this way and was removed in SVG 2, therefore we will ignore it.
 
