@@ -45,6 +45,34 @@ var IRI_TAG_PROPERTIES_MAP = {
 };
 ```
 
+```
+// optimized for minification.
+var NULL = null;
+var tmo;
+var IRI_TAG_PROPERTIES_MAP = {
+  clipPath: ['clip-path'],
+  filter: NULL,
+  marker: ['marker', 'marker-end', 'marker-mid', 'marker-start'],
+  mask: ['mask', 'mask-image'],
+  // paint servers
+  linearGradient: tmp = ['fill', 'stroke'],
+  pattern: tmp,
+  radialGradient: tmp,
+  // shape elements
+  circle: tmp = ['shape-inside', 'shape-subtract'],
+  ellipse: tmp,
+  line: tmp,
+  path: tmp,
+  polygon: tmp,
+  polyline: tmp,
+  rect: tmp, 
+  // in SVG 2 deprecated/removed elements/properties
+  'color-profile': NULL,
+  cursor: NULL   
+};
+```
+
+
 
 ### `href` and `xlink:href`
 
