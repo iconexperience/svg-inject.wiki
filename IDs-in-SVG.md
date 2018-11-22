@@ -166,3 +166,45 @@ Pro:
 
 Con:
  - Lack of fine grained control, for example when excluding Ids
+
+
+
+### Matching IDs
+
+The id attribute is specified in the SVG 2 standard in https://www.w3.org/TR/SVG/struct.html#IDAttribute
+
+In standalone SVG documents, valid id values are XML name tokens: https://www.w3.org/TR/xml/#NT-Name
+
+However, the SVG spec says that "User agents should process ‘id’ values in SVG files irrespective of XML validity."
+The only restrictions that browsers have to Ids seems to be that ids may not contain any whitespace. The following example with the non-standard compliant id `...#\u203Fr` actually works.:
+
+```
+<svg width="300" height="300">
+  <defs>
+    <linearGradient id="...#\u203Fr">
+      <stop offset="0" stop-color="red"/>
+      <stop offset="1" stop-color="blue"/>
+    </linearGradient>
+  </defs>
+  <circle cx="150" cy="150" r="100" fill="url(  #...#\\u203Fr   )"/>  
+</svg>
+```
+
+Any leading or trailing whitespace in the id attribute value makes it impossible to reference the id. The following example with leading whitespace in the id does not work:
+
+```
+<svg width="600" height="300">
+  <defs>
+    <linearGradient id="  myId">
+      <stop offset="0" stop-color="red"/>
+      <stop offset="1" stop-color="blue"/>
+    </linearGradient>
+  </defs>
+  <circle cx="150" cy="150" r="100" fill="url(#  myId)"/>  
+  <circle cx="350" cy="150" r="100" fill="url(#myId)"/>  
+</svg>
+```
+
+Therefore a simple regular expression that mimics the browsers' behavior for matching ids seems to be `/\S+`
+
+
