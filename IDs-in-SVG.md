@@ -188,8 +188,8 @@ The only restrictions that browsers have to Ids seems to be that ids may not con
     <linearGradient id="id2" href="   #&#32;#..#a&#39;=@" />
     <linearGradient id="id3" href="#%20#..#a'=@   " />
   </defs>
-  <circle cx="100" cy="150" r="50" fill="url(   #%20#..#a\'=@)   "/>  
-  <circle cx="200" cy="150" r="50" fill="url(   #%20#..#a%27=@)   "/>  
+  <circle cx="100" cy="150" r="50" fill="url(   #%20#..#a\'=@   )"/>  
+  <circle cx="200" cy="150" r="50" fill="url(   #%20#..#a%27=@   )"/>  
   <circle cx="300" cy="150" r="50" fill="url(#id2)"/>  
   <circle cx="400" cy="150" r="50" fill="url(#id3)"/>  
 </svg>
@@ -197,8 +197,10 @@ The only restrictions that browsers have to Ids seems to be that ids may not con
 
 A simple regular expression that mimics the browsers' behavior for matching ids seems to be `/\S+`
 
-The `id` and `href` attributes are html text, which can contain [numeric character references](https://en.wikipedia.org/wiki/Numeric_character_reference) and [character entity references](https://en.wikipedia.org/wiki/List_of_XML_and_HTML_character_entity_references)
+The `id` attribute value can contain HTML/XML character references.
 
-The `url` referencing attributes contain url encoded strings.
+The `href` attribute value can contain HTML/XML character references as well as percent encoded characters.
+
+The `url()` functional notation values can contain percent encoded characters.
 
 
