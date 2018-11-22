@@ -203,4 +203,7 @@ The `href` attribute value can contain HTML/XML character references as well as 
 
 The `url()` functional notation values can contain percent encoded characters.
 
+Regular Expressions
+
+`url()` functional notation values: `/url\("?\s*#(\S+)\s*"?\)/`
 
