@@ -195,23 +195,7 @@ The only restrictions that browsers have to Ids seems to be that ids may not con
 </svg>
 ```
 
-Any leading or trailing whitespace in the id attribute value makes it impossible to reference the id. The following example with leading whitespace in the id does not work:
-
-```
-<svg width="600" height="300">
-  <defs>
-    <linearGradient id="  myId">
-      <stop offset="0" stop-color="red"/>
-      <stop offset="1" stop-color="blue"/>
-    </linearGradient>
-  </defs>
-  <circle cx="150" cy="150" r="100" fill="url(#  myId)"/>  
-  <circle cx="350" cy="150" r="100" fill="url(#myId)"/>  
-</svg>
-```
-
-Therefore a simple regular expression that mimics the browsers' behavior for matching ids seems to be `/\S+`
-
+A simple regular expression that mimics the browsers' behavior for matching ids seems to be `/\S+`
 
 The `id` and `href` attributes are html text, which can contain [numeric character references](https://en.wikipedia.org/wiki/Numeric_character_reference) and [character entity references](https://en.wikipedia.org/wiki/List_of_XML_and_HTML_character_entity_references)
 
