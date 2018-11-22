@@ -176,7 +176,7 @@ The id attribute is specified in the SVG 2 standard in https://www.w3.org/TR/SVG
 In standalone SVG documents, valid id values are XML name tokens: https://www.w3.org/TR/xml/#NT-Name
 
 However, the SVG spec says that "User agents should process ‘id’ values in SVG files irrespective of XML validity."
-The only restrictions that browsers have to Ids seems to be that ids may not contain any whitespace. The following example with the non-standard compliant id `...#\u203Fr` actually works.:
+The only restrictions that browsers have to Ids seems to be that ids may not contain any whitespace. The following example with the non-standard compliant id `.#\u203F-''@=` actually works.:
 
 ```
 <svg width="600" height="300">
