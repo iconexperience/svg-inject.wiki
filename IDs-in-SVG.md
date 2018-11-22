@@ -98,7 +98,7 @@ var IRI_TAG_PROPERTIES_MAP = {
 | `script`              | external resource                          | | no |
 | `textPath`            | paths and basic shapes                     | basic shapes added in SVG 2 | yes |
 | `tref`                | any SVG element                            | removed in SVG 2 | yes |
-| `set`                 | Any valid href value                       | href seems to be removed in SVG 2 | yes |
+| `set`                 | Any valid href value                       | | yes |
 | `use`                 | SVG- or HTML-namespaced elements           | | yes |
 
 ```
@@ -176,7 +176,7 @@ The id attribute is specified in the SVG 2 standard in https://www.w3.org/TR/SVG
 In standalone SVG documents, valid id values are XML name tokens: https://www.w3.org/TR/xml/#NT-Name
 
 However, the SVG spec says that "User agents should process ‘id’ values in SVG files irrespective of XML validity."
-The only restrictions that browsers have to Ids seems to be that ids may not contain any whitespace. The following example with the non-standard compliant id `#..#a&#39;=@` actually works (`&#39;` represents a single quote, the example also works with `id="#..#a'=@"`).
+The only restrictions that browsers have to Ids seems to be that ids may not contain any whitespace. The following example works with the non-standard compliant id ` #..#a&#39;=@` (Note: `&#39;` and `%27` represent a single quote, `&#32;` and `%20` represent the space char).
 
 ```
 <svg width="700" height="300">
