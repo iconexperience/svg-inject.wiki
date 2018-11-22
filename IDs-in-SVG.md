@@ -195,13 +195,14 @@ Any leading or trailing whitespace in the id attribute value makes it impossible
 ```
 <svg width="600" height="300">
   <defs>
-    <linearGradient id="  myId">
+    <linearGradient id=".#\u203F-''@=">
       <stop offset="0" stop-color="red"/>
       <stop offset="1" stop-color="blue"/>
     </linearGradient>
+    <linearGradient id="id2" href="   #.#\u203F-''@=   " />
   </defs>
-  <circle cx="150" cy="150" r="100" fill="url(#  myId)"/>  
-  <circle cx="350" cy="150" r="100" fill="url(#myId)"/>  
+  <circle cx="150" cy="150" r="100" fill="url(   #.#\\u203F-\'\'@=   )"/>  
+  <circle cx="350" cy="150" r="100" fill="url(     #id2     )"/>  
 </svg>
 ```
 
