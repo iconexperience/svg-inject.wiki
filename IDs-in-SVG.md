@@ -179,16 +179,18 @@ However, the SVG spec says that "User agents should process ‘id’ values in S
 The only restrictions that browsers have to Ids seems to be that ids may not contain any whitespace. The following example with the non-standard compliant id `.#\u203F-''@=` actually works.:
 
 ```
-<svg width="600" height="300">
+<svg width="700" height="300">
   <defs>
-    <linearGradient id=".#\u203F-''@=">
+    <linearGradient id="#..#a&#39;=@">
       <stop offset="0" stop-color="red"/>
       <stop offset="1" stop-color="blue"/>
     </linearGradient>
-    <linearGradient id="id2" href="   #.#\u203F-''@=   " />
+    <linearGradient id="id2" href="   ##..#a&#39;=@" />
+    <linearGradient id="id3" href="##..#a'=@   " />
   </defs>
-  <circle cx="150" cy="150" r="100" fill="url(   #.#\\u203F-\'\'@=   )"/>  
-  <circle cx="350" cy="150" r="100" fill="url(     #id2     )"/>  
+  <circle cx="100" cy="150" r="50" fill="url(   ##..#a\'=@)   "/>  
+  <circle cx="200" cy="150" r="50" fill="url(#id2)"/>  
+  <circle cx="300" cy="150" r="50" fill="url(#id3)"/>  
 </svg>
 ```
 
