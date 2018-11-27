@@ -107,14 +107,12 @@ var HREF_REFERENCING_TYPES = ["a", "animate", "animateMotion", "animateTansform"
   "altGlyph", "animateColor", "color-profile", "cursor", "tref"];
 ```
 
+## src
 
 Note: The `color-profile` element had a `src` property, that could link to a color profile (https://www.w3.org/TR/SVG11/color.html#ColorProfileElement) . The property was probably never used this way and was removed in SVG 2, therefore we will ignore it.
 
 
-A `use`element can reference an SVG-namespaced element or an HTML-namespaced element like this:
-```
-<use xlink:href="#rect1"/>
-```
+
 
 
 
