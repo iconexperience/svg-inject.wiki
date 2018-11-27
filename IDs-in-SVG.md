@@ -176,7 +176,7 @@ The id attribute is specified in the SVG 2 standard in https://www.w3.org/TR/SVG
 In standalone SVG documents, valid id values are XML name tokens: https://www.w3.org/TR/xml/#NT-Name
 
 However, the SVG spec says that "User agents should process ‘id’ values in SVG files irrespective of XML validity."
-The only restrictions that browsers have to Ids seems to be that ids may not contain any whitespace. The following example works with the non-standard compliant id ` #.. #a&#39;=@` (Note: `&#39;` and `%27` represent a single quote, `&#32;` and `%20` represent the space char).
+Browsers treat ids differently, with Chrome and Firefox being most tolerant and WebKit being most strict on the validity of ids. The following example works in Chrome, with the non-standard compliant id ` #.. #a&#39;=@` (Note: `&#39;` and `%27` represent a single quote, `&#32;` and `%20` represent the space char).
 
 ```
 <svg width="700" height="300">
@@ -189,21 +189,16 @@ The only restrictions that browsers have to Ids seems to be that ids may not con
     <linearGradient id="id3" href="#%20#..%20#a'=@   " />
   </defs>
   <circle cx="100" cy="150" r="50" fill="url(   #%20#..%20#a\'=@   )"/>  
-  <circle cx="200" cy="150" r="50" fill="url(   #%20#..%20#a%27=@   )"/>  
+  <circle cx="200" cy="150" r="50" fill="url( '  #%20#..%20#a%27=@  ' )"/>  
   <circle cx="300" cy="150" r="50" fill="url(#id2)"/>  
   <circle cx="400" cy="150" r="50" fill="url(#id3)"/>  
 </svg>
 ```
 
-A simple regular expression that mimics the browsers' behavior for matching ids seems to be `/\S+`
 
-The `id` attribute value can contain HTML/XML character references.
+### Regular Expressions
 
-The `href` attribute value can contain HTML/XML character references as well as percent encoded characters.
+id attribute: `/\S+`
 
-The `url()` functional notation values can contain percent encoded characters.
-
-Regular Expressions
-
-`url()` functional notation values: `/url\("?\s*#(\S+)\s*"?\)/`
+`url()` functional notation values: `/url\(\s*["']?\s*#(\S+)\s*["']?\s*\)/`
 
