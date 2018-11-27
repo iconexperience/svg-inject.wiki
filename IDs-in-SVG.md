@@ -198,7 +198,7 @@ Browsers treat ids differently, with Chrome and Firefox being most tolerant and 
 
 ### Regular Expressions
 
-id attribute: `/\S+`
+id attribute: `/.+/`
 
 `url()` functional notation values: `/url\(\s*["']?\s*#(\S+)\s*["']?\s*\)/`
 
