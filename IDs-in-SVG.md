@@ -109,10 +109,7 @@ var HREF_REFERENCING_TYPES = ["a", "animate", "animateMotion", "animateTansform"
 
 ## `src`
 
-The `color-profile` element had a `src` property, that could link to a color profile (https://www.w3.org/TR/SVG11/color.html#ColorProfileElement) . The property was probably never used this way and was removed in SVG 2, therefore we will ignore it.
-
-
-
+SVG 1.1 mentions the CSS `@color-profile` rule to specify a color profile description. This can specify a `src` property, that could link to a color profile (https://www.w3.org/TR/SVG11/color.html#ColorProfileElement) . The property was probably never used to reference embedded color profile elements. Also the `color-profile` element was was removed in SVG 2, therefore we ignore the `src` property.
 
 
 
