@@ -1,10 +1,10 @@
 ## Fallback solutions for older Browsers
 
-Here fallback solutions for old browsers are described.
+Below you canfind simple fallback solutions for old browsers that do not support SVG and Javascript. Note that a fallback for browsers that support SVG but have Javascript disabled is automatically available, because in these cases the `img` element with the SVG will be displayed.
 
 ### Fallback for no SVG support (IE 7/8)
 
-This example shows how to add a fallback for browsers not supporting SVGs. For these browsers an alternative PNG source is used to display the image.
+This example shows how to add a fallback for browsers not supporting SVGs. For these browsers an alternative PNG image source is used to display the image. Browsers that do not support SVG invoke the `onerror` event handler, because the SVG is not recognized as a valid image. The fallback calls `SVGInject.err()` in the `onerror` event handler with the alternative image source as the second argument.
 
 ```html
 <html>
@@ -17,7 +17,7 @@ This example shows how to add a fallback for browsers not supporting SVGs. For t
 </html>
 ```
 
-Another, more generic way of providing a fallback image source is using the onFail hook. If loading the SVG fails, this will try to load a file with the same name except “png” instead of “svg” for the file ending.
+Another, more generic way of providing a fallback image source is using the `onFail` hook. If loading the SVG fails, this will try to load a file with the same name except “png” instead of “svg” for the file ending. As an example, if the browser does not support SVG and the `src` attribute is set to "image1.svg", this will replace the `src` attribute with "image1.png" .
 
 ```html
 <html>
@@ -45,7 +45,7 @@ Another, more generic way of providing a fallback image source is using the onFa
 
 ### Fallback for no SVG and no Javascript support
 
-This will display an image on every browser, but it has the disadvantage that on Internet Explorer 9-11 the PNG will be loaded in addition to the SVG.
+This will display an image on every browser, even if neither SVG nor Javscript is supported. It has the disadvantage that on Internet Explorer 9-11 more network traffic will occur, because both the PNG and the SVG will be loaded.
 
 ```html
 <html>
