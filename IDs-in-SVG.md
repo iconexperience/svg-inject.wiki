@@ -2,7 +2,7 @@ IDs in SVGs need special consideration if SVGs are inlined. Inline SVGs and all 
 
 This is a problem for the following reasons:
 - It is a violation of the HTML specification, which states that an ID "must be unique amongst all the IDs in the element’s home subtree" ( https://www.w3.org/TR/html51/dom.html#the-id-attribute )
-- Rendering problems can occur (ToDo: explain)
+- Rendering problems can occur. If two elements in the DOM have the same id, the first element in the tree is used when another element references the id (https://dom.spec.whatwg.org/#interface-nonelementparentnode). Let's assume there is an inline SVG which contains a filter element with a certain id. A second inline SVG contains another filter element with the same id. If an element in the second SVG references the second filter, the first filter will be applied instead, because it is the first in the tree with the referenced id.
 
 ### References in Properties
 
