@@ -1,8 +1,12 @@
 IDs in SVGs need special consideration if SVGs are inlined. Inline SVGs and all their elements are part of the DOM. If elements in two inlined SVGs use the same ID or if an SVG with the same ID is inlined multiple times, there will be multiple elements with the same ID in the DOM.
 
 This is a problem for the following reasons:
-- It is a violation of the HTML specification, which states that an ID "must be unique amongst all the IDs in the element’s home subtree" ( https://www.w3.org/TR/html51/dom.html#the-id-attribute )
-- Rendering problems can occur. If two elements in the DOM have the same id, the first element in the tree is used when another element references the id (https://dom.spec.whatwg.org/#interface-nonelementparentnode). Let's assume there is an inline SVG which contains a filter element with a certain id. A second inline SVG contains another filter element with the same id. If an element in the second SVG references the second filter, the first filter will be applied instead, because it is the first in the tree with the referenced id.
+- It is a violation of the HTML specification, which states that an ID "must be unique amongst all the IDs in the element’s home subtree" ( https://www.w3.org/TR/html51/dom.html#the-id-attribute ).
+- Rendering problems can occur. If two elements have the same id, the first element in the DOM tree is used when the id is referenced (https://dom.spec.whatwg.org/#interface-nonelementparentnode). Asan example let's assume there is an inline SVG which contains a filter element with a certain id. A second inline SVG contains another filter element with the same id. If an element in the second SVG references the second filter, the first filter will actually be applied instead, because it is the first in the tree with the referenced id.
+
+To avoid issues with duplicate IDs when inlining SVGs, ids can be made unique for the whole DOM during the injection process. This can be done by adding a suffix string to each id in the SVG. The same suffix can be used for each id within one injected SVG if we assume that before injection each id was unique within the SVG (which should be the case for a valid SVG).
+
+When changing an id, it is important that all references are updated to reference the new id, otherwise they will point into the void. References can occur in different forms, like `fill="url(#gradient1)"` or `href="#symbol1"`. The can occur in the SVG and CSS. Also, ids can be referenced from Javascript and from outside the SVG. During injection all references from within the SVG must be changed to reference the new ids. Also, the suffix string used to make the ids unique can be provided as an attribute, so it can be used to update references from outside the SVG. 
 
 ### References in Properties
 
