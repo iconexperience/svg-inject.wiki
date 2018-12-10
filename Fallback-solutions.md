@@ -4,7 +4,7 @@ Below you can find fallback solutions for old browsers that do not support SVG a
 
 ### Fallback for no SVG support (IE 7/8)
 
-This example shows how to add a fallback for browsers not supporting SVGs. For these browsers an alternative PNG image source is used to display the image. Browsers that do not support SVG invoke the `onerror` event handler, because the SVG is not recognized as a valid image. The fallback calls `SVGInject.err()` in the `onerror` event handler with the alternative image source as the second argument.
+This example shows how to display a PNG image on browsers not supporting SVGs. If SVG is not supported, the browser will invoke the `onerror` event handler, because the SVG is not recognized as a valid image. The fallback calls `SVGInject.err()` in the `onerror` event handler with the alternative image source as the second argument.
 
 ```html
 <html>
@@ -17,7 +17,7 @@ This example shows how to add a fallback for browsers not supporting SVGs. For t
 </html>
 ```
 
-Another, more generic way of providing a fallback image source is using the `onFail` hook. If loading the SVG fails, this will try to load a file with the same name except “png” instead of “svg” for the file ending. As an example, if the browser does not support SVG and the `src` attribute is set to "image1.svg", this will replace the `src` attribute with "image1.png" .
+Another, more generic way of providing a fallback image source is using the `onFail` hook. If loading the SVG fails, this will try to load a file with the same name except "png" instead of "svg" for the file ending. As an example, if the browser does not support SVG and the `src` attribute is set to "image1.svg", this will replace the `src` attribute with "image1.png" .
 
 ```html
 <html>
