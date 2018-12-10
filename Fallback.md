@@ -45,7 +45,11 @@ Another, more generic way of providing a fallback image source is using the `onF
 
 ### Fallback for no SVG and no Javascript support
 
-This will display an image on every browser, even if neither SVG nor Javscript is supported. It has the disadvantage that on Internet Explorer 9-11 more network traffic will occur, because both the PNG and the SVG will be loaded.
+This will display an image on every browser, even if neither SVG nor Javscript is supported.
+
+If Javascript is disabled or if the browser does not support SVG, the PNG or the SVG will be displayed in an `<img>` element, depending on whether `srcset` is supported by the browser. Browsers without SVG support never support the `srcset` attribute, therefore the PNG will be displayed. If Javascript is enabled and SVG is supported, the `beforeLoad` function will make sure that the url in the `srcset` attribute will be used to load the SVG.
+
+This fallback has the disadvantage that on Internet Explorer 9-11 more network traffic will occur, because both the PNG and the SVG will be loaded.
 
 ```html
 <html>
