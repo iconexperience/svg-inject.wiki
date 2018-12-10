@@ -1,12 +1,8 @@
 # Internet Explorer
 
-SVG Inject works for Internet Explorer versions 9-10
-
-
-
 ### Internet Explorer 8 and older
 
-Internet Explorer 8 and older versions do not support SVG, therefore SVG injection does not work. SVGInject is minified with IE8 compatibility, so linking to the SVGInject library will not cause an error on IE7/IE8. Refer to the fallback chapter for information on how to display a fallback PNG image  on browsers that do not support SVG.
+Internet Explorer 8 and older versions do not support SVG, therefore SVG injection does not work. SVGInject is minified with IE8 compatibility, so linking to the SVGInject library will not cause an error on IE7/IE8. Refer to the [[fallback chapter|Fallback solutions]] for information on how to display a fallback PNG image on browsers that do not support SVG.
 
 
 ### Internet Explorer 9
@@ -15,7 +11,7 @@ Internet Explorer 9 supports SVG, but some features, notably filters, are not. A
 
 ### Responsive SVGs in Internet Explorer 11
 
-To make SVGs responsive on our website with Internet Explorer 11 there is a trick introduced by Nicholas Gallagher, which uses an extra canvas element to make a SVG keeps the aspect ratio. The important part is that **the canvas must have the same aspect ratio as the SVG**.
+To make SVGs responsive on our website with Internet Explorer 11 there is a [[trick introduced by Nicholas Gallagher|http://nicolasgallagher.com/canvas-fix-svg-scaling-in-internet-explorer/]], which uses an extra canvas element to make a SVG keeps the aspect ratio. The important part is that **the canvas must have the same aspect ratio as the SVG**.
 
 With this trick applied, the structure of the inline SVGs may look like this:
 
