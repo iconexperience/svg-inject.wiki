@@ -1,6 +1,6 @@
 ## Fallback solutions for older Browsers
 
-Below you canfind simple fallback solutions for old browsers that do not support SVG and Javascript. Note that a fallback for browsers that support SVG but have Javascript disabled is automatically available, because in these cases the `img` element with the SVG will be displayed.
+Below you can find fallback solutions for old browsers that do not support SVG and/or Javascript. Note that a fallback for browsers with SVG support that have Javascript disabled is automatically available, because in these cases the `<img>` element with the SVG will be displayed.
 
 ### Fallback for no SVG support (IE 7/8)
 
