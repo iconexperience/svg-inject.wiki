@@ -2,11 +2,11 @@ IDs in SVGs need special consideration if SVGs are inlined, because inline SVGs 
 
 This is a problem for the following reasons:
 - It is a violation of the HTML specification, which states that an ID "must be unique amongst all the IDs in the element’s home subtree" ( https://www.w3.org/TR/html51/dom.html#the-id-attribute ).
-- Rendering problems can occur. If two elements have the same id, the first element in the DOM tree is used when the id is referenced (https://dom.spec.whatwg.org/#interface-nonelementparentnode). As an example let's assume there is an inline SVG which contains a filter element with a certain id. A second inline SVG contains another filter element with the same id. If an element in the second SVG references the second filter, the first filter will actually be applied instead, because it is the first in the DOM tree with the referenced id.
+- Rendering problems can occur. If two elements have the same ID, the first element in the DOM tree is used when the ID is referenced (https://dom.spec.whatwg.org/#interface-nonelementparentnode). As an example let's assume there is an inline SVG which contains a filter element with a certain ID. A second inline SVG contains another filter element with the same ID. If an element in the second SVG references the second filter, the first filter will actually be applied instead, because it is the first in the DOM tree with the referenced ID.
 
-To avoid issues with duplicate IDs when inlining SVGs, ids can be made unique for the whole DOM during the injection process. This can be done by adding a suffix string to each id in the SVG. The same suffix can be used for each id within one injected SVG if we assume that before injection each id was unique within the SVG (which should be the case for a valid SVG).
+To avoid issues with duplicate IDs when inlining SVGs, IDs can be made unique for the whole DOM during the injection process. This can be done by adding a suffix string to each ID in the SVG. The same suffix can be used for each ID within one injected SVG if we assume that before injection each ID was unique within the SVG (which should be the case for a valid SVG).
 
-When changing an id, it is important that all references are updated to reference the new id, otherwise they will point into the void. References can occur in different forms, like `fill="url(#gradient1)"` or `href="#symbol1"`. The can occur in SVG elements and CSS. Also, ids can be referenced from Javascript and from outside the SVG. During injection all references from within the SVG must be changed to reference the new ids. Also, the suffix string used to make the ids unique can be provided as an attribute, so it can be used to update references from outside the SVG. 
+When changing an ID, it is important that all references are updated to reference the new ID, otherwise they will point into the void. References can occur in different forms, like `fill="url(#gradient1)"` or `href="#symbol1"`. The can occur in SVG elements and CSS. Also, IDs can be referenced from Javascript and from outside the SVG. During injection all references from within the SVG must be changed to reference the new ids. Also, the suffix string used to make the IDs unique can be provided as an attribute, so it can be used to update references from outside the SVG. 
 
 ### References in Properties
 
@@ -124,7 +124,7 @@ Note: Unfinished!
 collect all elements with an "id" attribute (idElements)
 IF idElements is not empty THEN
   FOR EACH element IN idElements
-    add id to a set (idSet)
+    add ID to a set (idSet)
     IF type of element is property referenceable THEN
       add referenceable properties to a set (referencingPropertiesSet)
     ENDIF
@@ -132,15 +132,15 @@ IF idElements is not empty THEN
 
   FOR EACH element IN all elements
     IF element has a `href` or `xlink:href` attribute THEN
-      IF referenced id is in idSet THEN
-        add suffix to referenced id
+      IF referenced ID is in idSet THEN
+        add suffix to referenced ID
       ENDIF
     ENDIF
     
     IF element has attributes THEN
       FOR EACH property IN referencingPropertiesSet
-        IF element's attribute value for property is url with id THEN
-          add suffix to id in url
+        IF element's attribute value for property is url with ID THEN
+          add suffix to ID in url
         ENDIF
       ENDFOR
     ENDIF
@@ -154,7 +154,7 @@ ENDIF
 
 ### Replacing all IDs in XML String
 
-Ids in an SVG XML string can occur in the following formats:
+IDs in an SVG XML string can occur in the following formats:
 ```
 id="anyId"
 href="#anyId" and  xlink:href="#anyId")
@@ -164,18 +164,18 @@ Pro:
 - Simple implementation using regular expression 
 
 Con:
- - Lack of fine grained control, for example when excluding Ids
+ - Lack of fine grained control, for example when excluding certain IDs
 
 
 
 ### Matching IDs
 
-The id attribute is specified in the SVG 2 standard in https://www.w3.org/TR/SVG/struct.html#IDAttribute
+The `id` attribute is specified in the SVG 2 standard in https://www.w3.org/TR/SVG/struct.html#IDAttribute
 
-In standalone SVG documents, valid id values are XML name tokens: https://www.w3.org/TR/xml/#NT-Name
+In standalone SVG documents, valid ID values are XML name tokens: https://www.w3.org/TR/xml/#NT-Name
 
 However, the SVG spec says that "User agents should process ‘id’ values in SVG files irrespective of XML validity."
-Browsers treat ids differently, with Chrome and Firefox being most tolerant and WebKit being most strict on the validity of ids. The following example works in Chrome, with the non-standard compliant id ` #.. #a&#39;=@` (Note: `&#39;` and `%27` represent a single quote, `&#32;` and `%20` represent the space char).
+Browsers treat IDs differently, with Chrome and Firefox being most tolerant and WebKit being most strict on the validity of IDs. The following example works in Chrome, with the non-standard compliant ID ` #.. #a&#39;=@` (Note: `&#39;` and `%27` represent a single quote, `&#32;` and `%20` represent the space char).
 
 ```
 <svg width="700" height="300">
