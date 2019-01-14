@@ -131,18 +131,20 @@ IF idElements is not empty THEN
   ENDFOR
 
   FOR EACH element IN all elements
-    IF element has a `href` or `xlink:href` attribute THEN
-      IF referenced ID is in idSet THEN
-        add suffix to referenced ID
-      ENDIF
-    ENDIF
-    
     IF element has attributes THEN
+    
+      IF element has a `href` or `xlink:href` attribute THEN
+        IF referenced ID is in idSet THEN
+          add suffix to referenced ID
+        ENDIF
+      ENDIF
+    
       FOR EACH property IN referencingPropertiesSet
         IF element's attribute value for property is url with ID THEN
           add suffix to ID in url
         ENDIF
       ENDFOR
+    
     ENDIF
   ENDFOR
  
