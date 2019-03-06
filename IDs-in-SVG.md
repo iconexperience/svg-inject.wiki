@@ -1,7 +1,7 @@
 IDs in SVGs need special consideration if SVGs are inlined, because inline SVGs and all their elements are part of the DOM. If elements in two inlined SVGs use the same ID or if an SVG with the same ID is inlined multiple times, there will be multiple elements with the same ID in the DOM.
 
 This is a problem for the following reasons:
-- It is a violation of the HTML specification, which states that an ID "must be unique amongst all the IDs in the element’s home subtree" ( https://www.w3.org/TR/html51/dom.html#the-id-attribute ).
+- It is a violation of the HTML specification, which states that an ID *"must be unique amongst all the IDs in the element’s home subtree"* ( https://www.w3.org/TR/html51/dom.html#the-id-attribute ).
 - Rendering problems can occur. If two elements have the same ID, the first element in the DOM tree is used when the ID is referenced (https://dom.spec.whatwg.org/#interface-nonelementparentnode). As an example let's assume there is an inline SVG which contains a filter element with a certain ID. A second inline SVG contains another filter element with the same ID. If an element in the second SVG references the second filter, the first filter will actually be applied instead, because it is the first in the DOM tree with the referenced ID.
 
 To avoid issues with duplicate IDs when inlining SVGs, IDs can be made unique for the whole DOM during the injection process. This can be done by adding a suffix string to each ID in the SVG. The same suffix can be used for each ID within one injected SVG if we assume that before injection each ID was unique within the SVG (which should be the case for a valid SVG).
@@ -135,22 +135,31 @@ IF idElements is not empty THEN
     
       IF element has a `href` or `xlink:href` attribute THEN
         IF referenced ID is in idSet THEN
+          add referencedID to a set (changedIdSet)
           add suffix to referenced ID
         ENDIF
       ENDIF
     
       FOR EACH property IN referencingPropertiesSet
         IF element's attribute value for property is url with ID THEN
+          add ID in url to a set (changedIdSet)
           add suffix to ID in url
         ENDIF
       ENDFOR
     
     ENDIF
   ENDFOR
+
+  FOR EACH element IN idElements
+    IF ID in changedIdSet
+    add suffix to element's ID
+  ENDFOR
  
 ENDIF
 
 ```
+
+**ToDo:** We have to decide if all IDs should get the suffix or if only those IDs get the suffix that are referenced internally. In the first case the algorithm can be simplified.
 
 
 
