@@ -216,9 +216,9 @@ id attribute: `/.+/`
 
 ### Accessing Uniquified IDs
 SVGInject adds the suffix "--inject-X" (where X is a running number) to IDs in order to make them unique. If the original ID was "myId", the uniquified IDs can be accessed as follows:
-#### CSS
+**CSS**
 `#myId { ... }`  ->  `[id^="myId--inject-"] { ... }`
-### Javascript
+**Javascript**
 `doc.getElementById("myId")` -> `doc.querySelector('[id="^myId--inject-"]');`
 
 ### Conversion from Uniquified ID to original ID
