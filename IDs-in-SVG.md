@@ -228,5 +228,6 @@ SVGInject adds the suffix "--inject-X" (where X is a running number) to IDs in o
 ### Conversion from Uniquified ID to original ID
 
 The original ID can be extracted from the uniquified ID with Javascript:
-`var originalId = uniquifiedId.replace(/---inject-\d+/, '');
+
+`var originalId = uniquifiedId.replace(/---inject-\d+/, '');`
 
